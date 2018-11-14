@@ -68,6 +68,19 @@ docker run -p 80:8080 <image> <cmd> #映射容器的8080端口到宿主机的80�
 sudo docker rm `sudo docker ps -a -q`#删除所有容器
 sudo docker rm $CONTAINER_ID#删除容器id为CONTAINER_ID的容器
 ```
+* 删除镜像
+1. 删除images，通过image的id来指定删除谁
+```
+docker rmi <image id>
+```
+2. 删除untagged images，也就是那些id为<None>的image的话可以用
+```
+docker rmi $(docker images | grep "^<none>" | awk "{print $3}")
+```
+3. 删除全部image
+```
+docker rmi $(docker images -q)
+```
 * 其他命令快速参考：
 ```
 sudo docker images #查看本地镜像
