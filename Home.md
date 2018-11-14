@@ -24,7 +24,7 @@ ENTRYPOINT启动时执行java -jar demo.jar
 ```
 2. 在当前目录下执行编译镜像
 ```
-docker build -t bingo/demo** .**
+docker build -t bingo/demo .
 ```
 命令行说明：
 ```
